@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALLET — The Price of Perfection | Интерактивный лонгрид</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #14080b;
+      --bg-burgundy: #2c0b14;
+      --bg-burgundy-mid: #43111f;
+      --bg-cream: #f7f2ea;
+      --bg-cream-card: #fffdf9;
+      --gold: #d4af37;
+      --gold-soft: #e8cf7d;
+      --gold-border: rgba(212, 175, 55, 0.38);
+      --text-light: #f6efe6;
+      --text-muted-light: #cbbba8;
+      --text-dark: #231317;
+      --text-muted-dark: #5f484e;
+      --accent-crimson: #7a1c31;
+      --radius: 16px;
+      --shadow-soft: 0 18px 45px rgba(15, 4, 8, 0.25);
+      --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      line-height: 1.15;
+    }
+
+    /* Прогресс чтения */
+    .progress-bar-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      z-index: 1000;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--gold), var(--gold-soft));
+      transition: width 0.1s linear;
+    }
+
+    /* Шапка */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(20, 8, 11, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-border);
+      padding: 14px 20px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted-light);
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted-light);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    /* Общие контейнеры и секции */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: clamp(56px, 8vw, 96px) 0;
+    }
+
+    .section-cream {
+      background: var(--bg-cream);
+      color: var(--text-dark);
+    }
+
+    .section-dark {
+      background: radial-gradient(circle at top right, #3a0f1c 0%, var(--bg-dark) 62%);
+      color: var(--text-light);
+    }
+
+    .section-burgundy {
+      background: linear-gradient(160deg, var(--bg-burgundy) 0%, #19070c 100%);
+      color: var(--text-light);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-cream .kicker {
+      color: var(--accent-crimson);
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .section-lead {
+      font-size: clamp(1.02rem, 1.4vw, 1.16rem);
+      max-width: 780px;
+      opacity: 0.92;
+      margin-bottom: 36px;
+    }
+
+    /* Анимация появления */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Связка между главами */
+    .chapter-bridge {
+      margin-top: 44px;
+      padding: 18px 24px;
+      border-left: 3px solid var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+      border-radius: 0 12px 12px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+    }
+
+    .section-cream .chapter-bridge {
+      background: rgba(122, 28, 49, 0.07);
+      border-left-color: var(--accent-crimson);
+    }
+
+    /* HERO + АФИША */
+    .hero-poster {
+      padding: clamp(44px, 6vw, 76px) 0 clamp(60px, 8vw, 96px);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(122, 28, 49, 0.55), transparent 52%),
+        linear-gradient(180deg, #1b080d 0%, #120609 100%);
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .poster-frame {
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      padding: clamp(24px, 4vw, 48px);
+      background: linear-gradient(145deg, rgba(44, 11, 20, 0.75), rgba(18, 6, 9, 0.92));
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .poster-frame::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 5.6vw, 4.5rem);
+      font-weight: 700;
+      color: var(--text-light);
+      margin-bottom: 16px;
+    }
+
+    .hero-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--text-muted-light);
+      margin-bottom: 24px;
+      max-width: 620px;
+    }
+
+    .credits-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      font-size: 0.92rem;
+    }
+
+    .credits-box p + p {
+      margin-top: 6px;
+    }
+
+    .credits-label {
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    .hero-image-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      aspect-ratio: 4 / 5;
+      background: #270b13;
+    }
+
+    .hero-image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-image-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px;
+      background: linear-gradient(transparent, rgba(15, 4, 8, 0.92));
+      font-size: 0.85rem;
+      color: var(--gold-soft);
+    }
+
+    /* Оглавление-афиша */
+    .playbill-wrap {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--gold-border);
+    }
+
+    .playbill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .playbill-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .playbill-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text-light);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 14px;
+      padding: 18px;
+      transition: all var(--transition);
+    }
+
+    .playbill-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .act-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .act-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .act-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted-light);
+    }
+
+    /* Вступление и Две стороны балета */
+    .intro-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 48px;
+    }
+
+    .intro-card {
+      background: var(--bg-cream-card);
+      border: 1px solid rgba(122, 28, 49, 0.15);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 10px 28px rgba(35, 19, 23, 0.06);
+    }
+
+    .intro-card h3 {
+      font-size: 1.55rem;
+      color: var(--accent-crimson);
+      margin-bottom: 12px;
+    }
+
+    .two-sides-box {
+      border-radius: 20px;
+      padding: clamp(22px, 4vw, 38px);
+      transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .two-sides-box.mode-stage {
+      background: linear-gradient(135deg, #fffdf8 0%, #f3e7d3 100%);
+      color: var(--text-dark);
+    }
+
+    .two-sides-box.mode-backstage {
+      background: linear-gradient(135deg, #2b0a13 0%, #140609 100%);
+      color: var(--text-light);
+    }
+
+    .side-toggle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .side-buttons {
+      display: inline-flex;
+      background: rgba(122, 28, 49, 0.14);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+    }
+
+    .side-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      color: inherit;
+    }
+
+    .side-btn.active {
+      background: var(--accent-crimson);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(122, 28, 49, 0.35);
+    }
+
+    .side-content-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      animation: fadeSlide 0.45s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .side-bullets {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .side-bullets li {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(122, 28, 49, 0.08);
+      border-left: 3px solid var(--gold);
+    }
+
+    .mode-backstage .side-bullets li {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .side-photo {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      aspect-ratio: 16 / 11;
+      background: #270b13;
+    }
+
+    .side-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* История балета */
+    .era-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .era-tab {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--gold-border);
+      color: var(--text-light);
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--transition);
+    }
+
+    .era-tab span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .era-tab strong {
+      font-size: 0.98rem;
+    }
+
+    .era-tab.active, .era-tab:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+      transform: translateY(-2px);
+    }
+
+    .era-tab.active span, .era-tab:hover span {
+      color: var(--bg-burgundy);
+    }
+
+    .era-panel {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: clamp(22px, 4vw, 36px);
+      animation: fadeSlide 0.45s ease;
+    }
+
+    .era-main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .was-now-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 22px 0;
+    }
+
+    .was-card, .now-card {
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .was-card {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .now-card {
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .badge-mini {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--bg-dark);
+      margin-bottom: 8px;
+    }
+
+    .fact-toggle-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .fact-toggle-btn:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    .fact-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.12);
+      border-left: 3px solid var(--gold);
+      display: none;
+    }
+
+    .fact-box.open {
+      display: block;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .era-media-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .era-photo-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      background: #230910;
+    }
+
+    .era-photo-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .era-photo-card figcaption {
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted-light);
+    }
+
+    .img-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      min-height: 200px;
+      background: linear-gradient(135deg, #3b101d, #1b070c);
+      color: var(--gold-soft);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .intro-columns,
+      .side-content-grid,
+      .era-main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .playbill-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .playbill-grid,
+      .was-now-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .poster-frame {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-wrap" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">BALLET · 1501</a>
+      <nav class="nav-links" id="mainNav"></nav>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="btnEn" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" id="btnRu" onclick="setLanguage('ru')">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. АФИША И ТИТРЫ -->
+    <section class="hero-poster">
+      <div class="container">
+        <div class="poster-frame reveal">
+          <div class="hero-grid">
+            <div>
+              <span class="kicker" id="heroKicker"></span>
+              <h1 class="hero-title" id="heroTitle"></h1>
+              <p class="hero-subtitle" id="heroSubtitle"></p>
+              <div class="credits-box" id="creditsBox"></div>
+            </div>
+            <figure class="hero-image-card">
+              <img
+                id="heroImg"
+                src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=900&q=80"
+                alt="Ballet dancer on stage"
+                onerror="handleImgError(this, 'Stage Silhouette · Ballet Research')"
+              />
+              <figcaption class="hero-image-caption" id="heroImgCaption"></figcaption>
+            </figure>
+          </div>
+
+          <div class="playbill-wrap">
+            <div class="playbill-header">
+              <h2 class="serif" style="font-size: 1.9rem; color: var(--gold);" id="playbillTitle"></h2>
+              <span style="font-size: 0.88rem; color: var(--text-muted-light);" id="playbillHint"></span>
+            </div>
+            <div class="playbill-grid" id="playbillGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ВСТУПЛЕНИЕ И ДВЕ СТОРОНЫ БАЛЕТА -->
+    <section class="section-cream" id="act-intro">
+      <div class="container">
+        <div class="reveal">
+          <span class="kicker" id="introKicker"></span>
+          <h2 class="section-title" id="introTitle"></h2>
+          <p class="section-lead" id="introLead"></p>
+          <div class="intro-columns" id="introColumns"></div>
+        </div>
+
+        <div class="two-sides-box mode-stage reveal" id="twoSidesBox">
+          <div class="side-toggle-bar">
+            <div>
+              <span class="kicker" style="margin-bottom: 4px;" id="twoSidesKicker"></span>
+              <h3 class="serif" style="font-size: 2rem;" id="twoSidesHeading"></h3>
+            </div>
+            <div class="side-buttons">
+              <button class="side-btn active" id="btnStage" onclick="setSideMode('stage')"></button>
+              <button class="side-btn" id="btnBackstage" onclick="setSideMode('backstage')"></button>
+            </div>
+          </div>
+          <div id="twoSidesContent"></div>
+        </div>
+
+        <div class="chapter-bridge reveal" id="bridgeAfterIntro"></div>
+      </div>
+    </section>
+
+    <!-- 3. ИСТОРИЯ БАЛЕТА: ШКАЛА + БЫЛО / СТАЛО + ФАКТЫ -->
+    <section class="section-dark" id="act-history">
+      <div class="container">
+        <div class="reveal">
+          <span class="kicker" id="historyKicker"></span>
+          <h2 class="section-title" id="historyTitle"></h2>
+          <p class="section-lead" id="historyLead"></p>
+        </div>
+
+        <div class="era-tabs reveal" id="eraTabs"></div>
+        <div class="era-panel reveal" id="eraPanel"></div>
+        <div class="chapter-bridge reveal" id="bridgeAfterHistory"></div>
+      </div>
+    </section>
+
+    <!-- ЗАГЛУШКА ДЛЯ СЛЕДУЮЩЕЙ ЧАСТИ (ТЕЛО, ДИАГРАММА, ВИКТОРИНА, СЛОВАРЬ, МЕДИА, ИСТОЧНИКИ) -->
+    <section class="section-burgundy" id="part-two-anchor">
+      <div class="container" style="text-align: center;">
+        <span class="kicker">PART II · IN PROGRESS</span>
+        <h2 class="section-title" id="partTwoNoticeTitle"></h2>
+        <p style="max-width: 680px; margin: 0 auto; color: var(--text-muted-light);" id="partTwoNoticeText"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentLang = 'en';
+    let currentSide = 'stage';
+    let currentEraIndex = 0;
+
+    function handleImgError(img, label) {
+      const box = document.createElement('div');
+      box.className = 'img-fallback';
+      box.textContent = label || 'Ballet Archive Photo';
+      img.replaceWith(box);
+    }
+
+    const CONTENT = {
+      en: {
+        nav: [
+          { href: '#act-intro', label: 'Two Sides' },
+          { href: '#act-history', label: 'History' },
+          { href: '#part-two-anchor', label: 'Body & Survey' }
+        ],
+        heroKicker: 'INTERACTIVE RESEARCH LONGREAD · 2026',
+        heroTitle: 'Ballet: <em>The Story</em> of Great Sacrifice',
+        heroSubtitle:
+          'Behind every weightless leap and poised silhouette lie years of rigorous training, physical endurance, and quiet emotional resilience. An interactive exploration of what the audience sees—and what remains behind the curtain.',
+        credits: [
+          { label: 'Authors:', value: 'Arina Polozhentseva, Milena Musina, Maria Pereverzeva' },
+          { label: 'School:', value: 'GBOU School No. 1501' },
+          { label: 'Supervisors:', value: 'Olesya Petrovna Chaika, Nikita Sergeevich Kozhemyaka' }
+        ],
+        heroImgAlt: 'Ballerina poised in warm theatrical stage light',
+        heroImgCaption: 'Illusion of effortlessness: a single onstage moment built through thousands of studio hours.',
+        playbillTitle: 'Theatre Playbill · Chapters',
+        playbillHint: 'Select an act to jump directly to the chapter',
+        playbill: [
+          { num: 'ACT I', title: 'Stage & Backstage', desc: 'The contrast between spotlight beauty and studio reality', href: '#act-intro' },
+          { num: 'ACT II', title: 'History: Was & Now', desc: 'Interactive timeline, historical shifts, and hidden facts', href: '#act-history' },
+          { num: 'ACT III', title: 'Dancer’s Body & Day', desc: 'Animated anatomy, daily routine, and psychology', href: '#part-two-anchor' },
+          { num: 'ACT IV', title: 'Survey, Myths & Media', desc: '100-person poll, quiz, English interview, and sources', href: '#part-two-anchor' }
+        ],
+        introKicker: 'ACT I · RESEARCH QUESTION',
+        introTitle: 'What Lies Behind a Seemingly Effortless Movement?',
+        introLead:
+          'To a spectator in the auditorium, classical ballet looks like pure harmony: gravity seems suspended, turns appear effortless, and every gesture radiates calm confidence. Our research examines the hidden price of that illusion.',
+        introCards: [
+          {
+            title: 'Research Problem & Motivation',
+            text: 'Popular culture often reduces ballet either to fairy-tale glamour or to extreme stereotypes. We wanted to investigate how classical technique, physical anatomy, and psychological discipline actually work together—and how audiences perceive this profession.'
+          },
+          {
+            title: 'How to Read This Longread',
+            text: 'Move from the theatre playbill into the contrast between stage and rehearsal studio, explore centuries of transformation in our interactive timeline, test your intuition against common myths, and examine survey data from 100 respondents.'
+          }
+        ],
+        twoSidesKicker: 'INTERACTIVE CONTRAST',
+        twoSidesHeading: 'Two Sides of Ballet',
+        btnStage: 'On Stage',
+        btnBackstage: 'Backstage',
+        sides: {
+          stage: {
+            title: 'The Stage: Light, Music, and Poise',
+            text: 'When the curtain rises, every technical difficulty is intentionally hidden. The dancer becomes a storyteller whose body speaks without words, turning strict geometry into living emotion.',
+            bullets: [
+              'Weightless elevation and silent landings that preserve musical continuity.',
+              'Expressive port de bras and gaze directing the audience’s attention across the theatre.',
+              'Costumes, lighting, and orchestral sound uniting into a timeless theatrical atmosphere.'
+            ],
+            img: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=900&q=80',
+            caption: 'On stage: harmony, line, and complete emotional composure.'
+          },
+          backstage: {
+            title: 'Backstage: Repetition, Soreness, and Discipline',
+            text: 'Minutes before stepping into the spotlight, dancers tape bruised toes, rosin their shoes, repeat difficult combinations, and steady their breathing under intense personal pressure.',
+            bullets: [
+              'Hours of daily barre and center work repeating micro-movements until muscle memory takes over.',
+              'High mechanical load on feet, ankles, knees, and spine requiring constant recovery.',
+              'Casting competition, auditions, and self-criticism that test mental resilience every day.'
+            ],
+            img: 'https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?auto=format&fit=crop&w=900&q=80',
+            caption: 'Backstage: focus, preparation, and quiet perseverance.'
+          }
+        },
+        bridgeAfterIntro:
+          'Yet the demanding standards of today’s ballet studio did not appear overnight—they evolved across four centuries of theatrical history.',
+        historyKicker: 'ACT II · HISTORICAL EVOLUTION',
+        historyTitle: 'History of Ballet: Was & Now',
+        historyLead:
+          'Click any historical era on the timeline to trace how court spectacles transformed into romantic pointe technique, classical Russian mastery, and contemporary choreographic experimentation.',
+        factBtnOpen: 'Reveal Interesting Fact',
+        factBtnClose: 'Hide Interesting Fact',
+        wasLabel: 'WAS (THEN)',
+        nowLabel: 'NOW (EVOLUTION)',
+        eras: [
+          {
+            period: '15th–17th c.',
+            name: 'Court Spectacle & Royal Academy',
+            subtitle: 'From Renaissance banquet entertainment to codified French terminology',
+            overview:
+              'Ballet originated in Italian Renaissance courts and flourished in France under Louis XIV, who founded the Académie Royale de Danse in 1661. Dance served political prestige, etiquette, and ceremonial grandeur.',
+            figures: 'Key figures & works: Balthazar de Beaujoyeulx (Ballet Comique de la Reine, 1581), Pierre Beauchamp, Jean-Baptiste Lully.',
+            was: 'Performers wore heavy velvet coats, heeled shoes, wigs, and masks; dances took place in palace halls viewed from above.',
+            now: 'Lightweight breathable stagewear, dedicated proscenium theatres, and a universal French vocabulary still spoken in every studio worldwide.',
+            fact: 'Louis XIV earned the title “The Sun King” after dancing the role of Apollo in the 1653 court production Ballet de la Nuit.',
+            img1: 'https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=800&q=80',
+            cap1: 'Classical theatrical architecture rooted in European court traditions.',
+            img2: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=800&q=80',
+            cap2: 'Modern stage space shaped by centuries of codified positions.'
+          },
+          {
+            period: '19th c.',
+            name: 'Romanticism & Pointe Technique',
+            subtitle: 'Ethereal sylphs, gaslight illusions, and the birth of dancing en pointe',
+            overview:
+              'In the 1830s–1840s, Romantic ballet shifted focus toward dreams, folklore, and unattainable beauty. Female dancers rose onto the tips of their toes to appear weightless.',
+            figures: 'Key figures & works: Marie Taglioni (La Sylphide, 1832), Carlotta Grisi (Giselle, 1841), Jules Perrot.',
+            was: 'Early pointe shoes were simply satin slippers darned at the tip with cotton thread—offering almost no structural box support.',
+            now: 'Reinforced toe boxes, customized shanks, and specialized foot-strengthening regimens protect dancers during complex balances and turns.',
+            fact: 'After Marie Taglioni’s farewell performance in St. Petersburg, admirers reportedly bought her worn ballet slippers, cooked them in a sauce, and ate them.',
+            img1: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=800&q=80',
+            cap1: 'Pointe shoes evolved from fragile darned slippers into precision instruments.',
+            img2: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80',
+            cap2: 'Romantic aesthetics established the iconic white tutu silhouette.'
+          },
+          {
+            period: 'Late 19th c.',
+            name: 'Imperial Classicism & Symphonic Ballet',
+            subtitle: 'Grand academic form, virtuoso variations, and Tchaikovsky’s scores',
+            overview:
+              'In St. Petersburg, Marius Petipa and Lev Ivanov united French elegance with Italian virtuosity and symphonic music by Pyotr Tchaikovsky, creating the gold standard of classical ballet.',
+            figures: 'Key figures & works: Marius Petipa, Lev Ivanov, Pyotr Tchaikovsky (Swan Lake, The Sleeping Beauty, The Nutcracker).',
+            was: 'Strict multi-act narrative structure with fixed pas de deux formulas and hierarchical rank divisions within the imperial troupe.',
+            now: 'These masterpieces remain the core benchmark of technical mastery worldwide, inspiring both faithful reconstructions and bold reinterpretations.',
+            fact: 'Odile’s famous 32 fouettés in Swan Lake were first introduced to stun audiences with pure athletic stamina and precision.',
+            img1: 'https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?auto=format&fit=crop&w=800&q=80',
+            cap1: 'Academic precision and geometric clarity define classical repertoire.',
+            img2: 'https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&w=800&q=80',
+            cap2: 'Every classical variation demands years of daily barre preparation.'
+          },
+          {
+            period: '20th–21st c.',
+            name: 'Ballets Russes, Neoclassicism & Today',
+            subtitle: 'Breaking conventions, athletic speed, and contemporary emotional honesty',
+            overview:
+              'Sergei Diaghilev’s Ballets Russes revolutionized visual art, music, and choreography, paving the way for George Balanchine’s neoclassicism and today’s boundary-crossing contemporary ballet.',
+            figures: 'Key figures & works: Sergei Diaghilev, Vaslav Nijinsky, Anna Pavlova, George Balanchine, William Forsythe.',
+            was: 'Classical choreography relied almost exclusively on symmetrical formations, turned-out positions, and fairy-tale plots.',
+            now: 'Contemporary dancers blend classical lines with floorwork, off-balance dynamics, athletic partnering, and modern psychological themes.',
+            fact: 'The 1913 premiere of The Rite of Spring choreographed by Nijinsky sparked such heated debate in Paris that spectators argued louder than the orchestra.',
+            img1: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=800&q=80',
+            cap1: 'Contemporary ballet expands physical expression beyond traditional symmetry.',
+            img2: 'https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=800&q=80',
+            cap2: 'Today’s theatres unite classic heritage with experimental staging.'
+          }
+        ],
+        bridgeAfterHistory:
+          'Every leap in ballet history demanded more from the human body—so in the next act, we look directly inside a dancer’s anatomy and daily schedule.',
+        partTwoNoticeTitle: 'Next Part Ready to Append: Anatomy, 100-Person Survey, Quiz & Media',
+        partTwoNoticeText:
+          'In the next step, we will append Act III & Act IV directly to this file: interactive animated dancer body, “A Day in the Life”, 4-question color survey chart (100 respondents with photos & explanations), “Myths & Truth” quiz, glossary, English interview & skit slots, main takeaway, and full references.'
+      },
+      ru: {
+        nav: [
+          { href: '#act-intro', label: 'Две стороны' },
+          { href: '#act-history', label: 'История' },
+          { href: '#part-two-anchor', label: 'Тело и опрос' }
+        ],
+        heroKicker: 'ИНТЕРАКТИВНЫЙ ИССЛЕДОВАТЕЛЬСКИЙ ЛОНГРИД · 2026',
+        heroTitle: 'Балет: <em>история</em> великого труда и преодоления',
+        heroSubtitle:
+          'За каждым невесомым прыжком и выверенной линией стоят годы ежедневной дисциплины, физическая выносливость и тихая внутренняя стойкость. Интерактивное исследование о том, что видит зритель — и что остаётся за кулисами.',
+        credits: [
+          { label: 'Авторы работы:', value: 'Арина Положенцева, Милена Мусина, Мария Переверзева' },
+          { label: 'Учреждение:', value: 'ГБОУ Школа № 1501' },
+          { label: 'Руководители:', value: 'Чайка Олеся Петровна, Кожемяка Никита Сергеевич' }
+        ],
+        heroImgAlt: 'Балерина в тёплом театральном свете софитов',
+        heroImgCaption: 'Иллюзия лёгкости: одно мгновение на сцене, за которым стоят тысячи часов в классе.',
+        playbillTitle: 'Театральная афиша · Главы',
+        playbillHint: 'Выберите акт, чтобы плавно перейти к нужной главе',
+        playbill: [
+          { num: 'АКТ I', title: 'Сцена и закулисье', desc: 'Контраст между блеском софитов и реальностью класса', href: '#act-intro' },
+          { num: 'АКТ II', title: 'История: Было и Стало', desc: 'Интерактивная шкала эпох, сравнения и редкие факты', href: '#act-history' },
+          { num: 'АКТ III', title: 'Тело и день артиста', desc: 'Анимированная анатомия, режим дня и психология', href: '#part-two-anchor' },
+          { num: 'АКТ IV', title: 'Опрос, мифы и медиа', desc: 'Диаграмма на 100 человек, викторина, интервью и источники', href: '#part-two-anchor' }
+        ],
+        introKicker: 'АКТ I · ИССЛЕДОВАТЕЛЬСКИЙ ВОПРОС',
+        introTitle: 'Что скрывается за кажущейся лёгкостью движения?',
+        introLead:
+          'Для зрителя в зале классический балет выглядит как чистая гармония: законы притяжения словно отступают, вращения кажутся невесомыми, а каждый жест излучает спокойствие. Наше исследование раскрывает невидимую цену этой сценической иллюзии.',
+        introCards: [
+          {
+            title: 'Проблема и мотивация исследования',
+            text: 'В массовом представлении балет часто сводят либо к красивой сказке, либо к пугающим стереотипам. Мы решили разобраться, как на самом деле соединяются техника, анатомия и психологическая устойчивость артиста — и как эту профессию воспринимают зрители.'
+          },
+          {
+            title: 'Как устроен этот лонгрид',
+            text: 'От театральной афиши вы перейдёте к контрасту сцены и закулисья, проследите эволюцию балета по эпохам в формате «Было / Стало», изучите нагрузки на тело артиста, проверите себя в викторине и изучите результаты опроса 100 респондентов.'
+          }
+        ],
+        twoSidesKicker: 'ИНТЕРАКТИВНЫЙ КОНТРАСТ',
+        twoSidesHeading: 'Две стороны балета',
+        btnStage: 'Сцена',
+        btnBackstage: 'Закулисье',
+        sides: {
+          stage: {
+            title: 'Сцена: свет, музыка и вдохновение',
+            text: 'Когда поднимается занавес, любая техническая сложность намеренно скрыта. Артист превращается в рассказчика, чьё тело говорит без слов, превращая строгую геометрию шага в живую эмоцию.',
+            bullets: [
+              'Высокий прыжок и бесшумное приземление, сохраняющие непрерывность музыкальной фразы.',
+              'Выразительные линии рук и направление взгляда, удерживающие внимание всего зала.',
+              'Костюмы, театральный свет и живой оркестр, создающие ощущение возвышенной сказки.'
+            ],
+            img: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=900&q=80',
+            caption: 'На сцене: гармония, чистота линий и полное эмоциональное спокойствие.'
+          },
+          backstage: {
+            title: 'Закулисье: повторения, боль и дисциплина',
+            text: 'За несколько минут до выхода на сцену артисты заклеивают мозоли пластырем, натирают пуанты канифолью, прогоняют сложные связки и выравнивают дыхание на фоне колоссального волнения.',
+            bullets: [
+              'Часы ежедневного экзерсиса у станка и на середине зала, доводящие каждое движение до автоматизма.',
+              'Высокая ударная и статическая нагрузка на стопы, голеностоп, колени и позвоночник.',
+              'Конкуренция за партии, просмотры и высокая самокритичность, требующие внутренней опоры.'
+            ],
+            img: 'https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?auto=format&fit=crop&w=900&q=80',
+            caption: 'За кулисами: концентрация, подготовка и ежедневное преодоление.'
+          }
+        },
+        bridgeAfterIntro:
+          'Однако высокие требования современного балетного класса сложились не за один день — они формировались на протяжении четырёх столетий театральной истории.',
+        historyKicker: 'АКТ II · ИСТОРИЧЕСКАЯ ЭВОЛЮЦИЯ',
+        historyTitle: 'История балета: Было и Стало',
+        historyLead:
+          'Нажимайте на эпохи на временной шкале, чтобы увидеть, как придворные празднества превратились в романтический танец на пуантах, классическую школу и современный эксперимент.',
+        factBtnOpen: 'Открыть интересный факт',
+        factBtnClose: 'Скрыть интересный факт',
+        wasLabel: 'БЫЛО',
+        nowLabel: 'СТАЛО',
+        eras: [
+          {
+            period: 'XV–XVII вв.',
+            name: 'Придворный балет и Королевская академия',
+            subtitle: 'От ренессансных празднеств к единой французской терминологии',
+            overview:
+              'Балет зародился при итальянских дворах эпохи Возрождения и расцвёл во Франции при Людовике XIV, основавшем в 1661 году Королевскую академию танца. Спектакль был частью придворного этикета и демонстрацией величия.',
+            figures: 'Ключевые личности и постановки: Бальтазар де Божуайё («Комедийный балет королевы», 1581), Пьер Бошан, Жан-Батист Люлли.',
+            was: 'Тяжёлые бархатные костюмы, обувь на каблуке, парики и маски; представления шли в дворцовых залах и рассматривались зрителями сверху с галерей.',
+            now: 'Лёгкие сценические костюмы, специализированные театральные сцены и единый французский язык балетных терминов во всех странах мира.',
+            fact: 'Своё знаменитое прозвище «Король-Солнце» Людовик XIV получил после того, как в 1653 году сам исполнил партию Аполлона в «Балете ночи».',
+            img1: 'https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=800&q=80',
+            cap1: 'Театральная архитектура, выросшая из европейских придворных традиций.',
+            img2: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=800&q=80',
+            cap2: 'Современная сцена, опирающаяся на канон пяти позиций.'
+          },
+          {
+            period: 'XIX в.',
+            name: 'Романтизм и рождение танца на пуантах',
+            subtitle: 'Воздушные сильфиды, газовое освещение и полёт на кончиках пальцев',
+            overview:
+              'В 1830–1840-е годы романтический балет обратился к миру грёз, легенд и недостижимого идеала. Балерины впервые поднялись на кончики пальцев, создавая образ невесомых существ.',
+            figures: 'Ключевые личности и постановки: Мария Тальони («Сильфида», 1832), Карлотта Гризи («Жизель», 1841), Жюль Перро.',
+            was: 'Первые пуанты представляли собой мягкие атласные туфельки со штопкой на носке — без жёсткой коробочки и специальной стельки.',
+            now: 'Укреплённый носок, индивидуально подобранная жёсткость стельки и специальная подготовка стопы для сложных вращений и балансов.',
+            fact: 'После прощальных гастролей Марии Тальони в Петербурге поклонники выкупили её старые балетные туфельки, приготовили из них блюдо с соусом и съели на торжественном ужине.',
+            img1: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=800&q=80',
+            cap1: 'Пуанты прошли путь от штопаных туфелек до сложной профессиональной обуви.',
+            img2: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80',
+            cap2: 'Эпоха романтизма подарила сцене узнаваемый силуэт белой пачки.'
+          },
+          {
+            period: 'Конец XIX в.',
+            name: 'Императорский классицизм и симфонизм',
+            subtitle: 'Большая академическая форма, виртуозные вариации и музыка Чайковского',
+            overview:
+              'В Петербурге Мариус Петипа и Лев Иванов соединили французскую школу, итальянскую виртуозность и симфоническую музыку Петра Чайковского, создав эталон классического наследия.',
+            figures: 'Ключевые личности и постановки: Мариус Петипа, Лев Иванов, Пётр Чайковский («Лебединое озеро», «Спящая красавица», «Щелкунчик»).',
+            was: 'Строгая многоактная структура с каноническим па-де-де и чёткой иерархией внутри императорской труппы.',
+            now: 'Эти спектакли остаются главным мерилом академического мастерства во всём мире и основой репертуара ведущих театров.',
+            fact: 'Знаменитые 32 фуэте Одиллии в «Лебедином озере» изначально были введены как демонстрация феноменальной выносливости и точности баланса.',
+            img1: 'https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?auto=format&fit=crop&w=800&q=80',
+            cap1: 'Академическая точность и чистота формы — фундамент классического репертуара.',
+            img2: 'https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&w=800&q=80',
+            cap2: 'Каждая классическая вариация требует многолетней ежедневной работы у станка.'
+          },
+          {
+            period: 'XX–XXI вв.',
+            name: 'Русские сезоны, неоклассика и современность',
+            subtitle: 'Свобода пластики, атлетизм и психологическая глубина',
+            overview:
+              '«Русские сезоны» Сергея Дягилева совершили переворот в хореографии, музыке и сценографии, открыв дорогу неоклассике Джорджа Баланчина и современному авторскому балету.',
+            figures: 'Ключевые личности и постановки: Сергей Дягилев, Вацлав Нижинский, Анна Павлова, Джордж Баланчин, Уильям Форсайт.',
+            was: 'Классическая хореография строилась почти исключительно на симметрии, выворотности и сказочно-романтических сюжетах.',
+            now: 'Современные артисты сочетают классическую базу с партерной техникой, смещённым центром тяжести и острыми психологическими темами.',
+            fact: 'Премьера «Весны священной» в хореографии Нижинского в Париже в 1913 году вызвала настолько бурные споры в зале, что зрители перекрикивали оркестр.',
+            img1: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=800&q=80',
+            cap1: 'Современный балет расширяет выразительность за пределы привычной симметрии.',
+            img2: 'https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=800&q=80',
+            cap2: 'Театр XXI века объединяет классическую школу и экспериментальную режиссуру.'
+          }
+        ],
+        bridgeAfterHistory:
+          'Каждый новый виток в истории балета предъявлял всё более высокие требования к человеческому телу — поэтому в следующем акте мы заглянем в анатомию и распорядок дня артиста.',
+        partTwoNoticeTitle: 'Следующий шаг: анатомия балерины, диаграмма на 100 человек, викторина и медиа',
+        partTwoNoticeText:
+          'В продолжении мы встроим прямо сюда Акт III и Акт IV: анимированное тело артиста, «Один день из жизни», цветную диаграмму опроса на 100 респондентов с пояснениями и фото, викторину «Мифы и правда», мини-словарь, блоки под ваше интервью на английском и сценку, «Главную мысль исследования» и список источников.'
+      }
+    };
+
+    function renderAll() {
+      const t = CONTENT[currentLang];
+      document.documentElement.lang = currentLang;
+
+      // Навигация
+      document.getElementById('mainNav').innerHTML = t.nav
+        .map(item => `<a href="${item.href}">${item.label}</a>`)
+        .join('');
+
+      // Hero & титры
+      document.getElementById('heroKicker').textContent = t.heroKicker;
+      document.getElementById('heroTitle').innerHTML = t.heroTitle;
+      document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
+      document.getElementById('creditsBox').innerHTML = t.credits
+        .map(c => `<p><span class="credits-label">${c.label}</span> ${c.value}</p>`)
+        .join('');
+
+      const heroImg = document.getElementById('heroImg');
+      if (heroImg) heroImg.alt = t.heroImgAlt;
+      document.getElementById('heroImgCaption').textContent = t.heroImgCaption;
+
+      // Оглавление-афиша
+      document.getElementById('playbillTitle').textContent = t.playbillTitle;
+      document.getElementById('playbillHint').textContent = t.playbillHint;
+      document.getElementById('playbillGrid').innerHTML = t.playbill
+        .map(act => `
+          <a href="${act.href}" class="playbill-item">
+            <div>
+              <div class="act-num">${act.num}</div>
+              <div class="act-title">${act.title}</div>
+            </div>
+            <div class="act-desc">${act.desc}</div>
+          </a>
+        `)
+        .join('');
+
+      // Вступление
+      document.getElementById('introKicker').textContent = t.introKicker;
+      document.getElementById('introTitle').textContent = t.introTitle;
+      document.getElementById('introLead').textContent = t.introLead;
+      document.getElementById('introColumns').innerHTML = t.introCards
+        .map(card => `
+          <article class="intro-card">
+            <h3>${card.title}</h3>
+            <p>${card.text}</p>
+          </article>
+        `)
+        .join('');
+
+      // Две стороны балета
+      document.getElementById('twoSidesKicker').textContent = t.twoSidesKicker;
+      document.getElementById('twoSidesHeading').textContent = t.twoSidesHeading;
+      document.getElementById('btnStage').textContent = t.btnStage;
+      document.getElementById('btnBackstage').textContent = t.btnBackstage;
+      renderTwoSides();
+      document.getElementById('bridgeAfterIntro').textContent = t.bridgeAfterIntro;
+
+      // История балета
+      document.getElementById('historyKicker').textContent = t.historyKicker;
+      document.getElementById('historyTitle').textContent = t.historyTitle;
+      document.getElementById('historyLead').textContent = t.historyLead;
+      renderHistory();
+      document.getElementById('bridgeAfterHistory').textContent = t.bridgeAfterHistory;
+
+      // Заглушка второй части
+      document.getElementById('partTwoNoticeTitle').textContent = t.partTwoNoticeTitle;
+      document.getElementById('partTwoNoticeText').textContent = t.partTwoNoticeText;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+      document.getElementById('btnRu').classList.toggle('active', lang === 'ru');
+      renderAll();
+    }
+
+    function setSideMode(mode) {
+      currentSide = mode;
+      const box = document.getElementById('twoSidesBox');
+      box.classList.toggle('mode-stage', mode === 'stage');
+      box.classList.toggle('mode-backstage', mode === 'backstage');
+      document.getElementById('btnStage').classList.toggle('active', mode === 'stage');
+      document.getElementById('btnBackstage').classList.toggle('active', mode === 'backstage');
+      renderTwoSides();
+    }
+
+    function renderTwoSides() {
+      const side = CONTENT[currentLang].sides[currentSide];
+      document.getElementById('twoSidesContent').innerHTML = `
+        <div class="side-content-grid">
+          <div>
+            <h4 class="serif" style="font-size: 1.7rem; margin-bottom: 10px;">${side.title}</h4>
+            <p>${side.text}</p>
+            <ul class="side-bullets">
+              ${side.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+          </div>
+          <figure class="side-photo">
+            <img src="${side.img}" alt="${side.title}" onerror="handleImgError(this, '${side.title}')" />
+          </figure>
+        </div>
+      `;
+    }
+
+    function selectEra(idx) {
+      currentEraIndex = idx;
+      renderHistory();
+    }
+
+    function toggleEraFact() {
+      const box = document.getElementById('eraFactBox');
+      const btn = document.getElementById('eraFactBtn');
+      const t = CONTENT[currentLang];
+      const isOpen = box.classList.toggle('open');
+      btn.textContent = isOpen ? t.factBtnClose : t.factBtnOpen;
+    }
+
+    function renderHistory() {
+      const t = CONTENT[currentLang];
+      const era = t.eras[currentEraIndex];
+
+      document.getElementById('eraTabs').innerHTML = t.eras
+        .map((item, idx) => `
+          <button class="era-tab ${idx === currentEraIndex ? 'active' : ''}" onclick="selectEra(${idx})">
+            <span>${item.period}</span>
+            <strong>${item.name}</strong>
+          </button>
+        `)
+        .join('');
+
+      document.getElementById('eraPanel').innerHTML = `
+        <div class="era-main-grid">
+          <div>
+            <span class="kicker">${era.period}</span>
+            <h3 class="serif" style="font-size: 2rem; margin-bottom: 6px;">${era.name}</h3>
+            <p style="color: var(--gold-soft); font-style: italic; margin-bottom: 14px;">${era.subtitle}</p>
+            <p style="margin-bottom: 12px;">${era.overview}</p>
+            <p style="font-size: 0.92rem; color: var(--text-muted-light);">${era.figures}</p>
+
+            <div class="was-now-grid">
+              <div class="was-card">
+                <span class="badge-mini">${t.wasLabel}</span>
+                <p style="font-size: 0.94rem;">${era.was}</p>
+              </div>
+              <div class="now-card">
+                <span class="badge-mini">${t.nowLabel}</span>
+                <p style="font-size: 0.94rem;">${era.now}</p>
+              </div>
+            </div>
+
+            <button class="fact-toggle-btn" id="eraFactBtn" onclick="toggleEraFact()">${t.factBtnOpen}</button>
+            <div class="fact-box" id="eraFactBox">${era.fact}</div>
+          </div>
+
+          <div class="era-media-stack">
+            <figure class="era-photo-card">
+              <img src="${era.img1}" alt="${era.cap1}" onerror="handleImgError(this, '${era.period} · Archive')" />
+              <figcaption>${era.cap1}</figcaption>
+            </figure>
+            <figure class="era-photo-card">
+              <img src="${era.img2}" alt="${era.cap2}" onerror="handleImgError(this, '${era.period} · Stage')" />
+              <figcaption>${era.cap2}</figcaption>
+            </figure>
+          </div>
+        </div>
+      `;
+    }
+
+    // Прогресс чтения и появление блоков
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = `${progress}%`;
+    });
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Первый запуск на английском
+    renderAll();
+  </script>
+</body>
+</html>
