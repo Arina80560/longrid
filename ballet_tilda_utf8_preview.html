@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Ballet — интерактивный лонгрид</title>
+</head>
+<body style="margin:0">
+<!-- BALLET LONGREAD | TILDA T123 BASE
+     Paste the entire code into one T123 HTML block.
+     Replace the media placeholders and draft copy as the project develops. -->
+<div id="ballet-longread" class="bl-root">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+    #ballet-longread{--ink:#171513;--paper:#f4efe6;--cream:#e9dfcf;--wine:#681f2b;--red:#a64b37;--gold:#c78d43;--muted:#81776d;--line:rgba(23,21,19,.18);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;line-height:1.55;background:var(--paper);overflow:hidden}
+    #ballet-longread *{box-sizing:border-box}
+    #ballet-longread a{color:inherit;text-decoration:none}
+    #ballet-longread button{font:inherit;cursor:pointer}
+    #ballet-longread .bl-serif{font-family:'Playfair Display',Georgia,serif}
+    #ballet-longread .bl-wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    #ballet-longread .bl-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+    #ballet-longread .bl-muted{color:var(--muted)}
+    #ballet-longread .bl-progress{height:3px;background:rgba(255,255,255,.2);position:fixed;z-index:99999;top:0;left:0;width:100%}
+    #ballet-longread .bl-progress span{display:block;height:100%;width:0;background:var(--gold)}
+    #ballet-longread .bl-nav{position:sticky;top:0;z-index:1000;background:rgba(244,239,230,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    #ballet-longread .bl-navin{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    #ballet-longread .bl-brand{font-family:'Playfair Display',serif;font-size:19px;letter-spacing:.04em}
+    #ballet-longread .bl-navright{display:flex;align-items:center;gap:18px}
+    #ballet-longread .bl-navlinks{display:flex;gap:17px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+    #ballet-longread .bl-navlinks a{opacity:.7}
+    #ballet-longread .bl-navlinks a:hover{opacity:1}
+    #ballet-longread .bl-lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
+    #ballet-longread .bl-lang button{border:0;background:transparent;border-radius:99px;padding:6px 10px;font-size:11px;color:var(--ink)}
+    #ballet-longread .bl-lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+    #ballet-longread .bl-menu{display:none;border:1px solid var(--line);background:transparent;padding:7px 10px;border-radius:99px}
+    #ballet-longread .bl-hero{min-height:670px;display:grid;grid-template-columns:1fr 1fr;background:#171311;color:#f8f1e7}
+    #ballet-longread .bl-hero-copy{padding:clamp(54px,8vw,110px) clamp(26px,7vw,100px);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+    #ballet-longread .bl-hero h1{font:500 clamp(54px,8.5vw,112px)/.93 'Playfair Display',Georgia,serif;letter-spacing:-.055em;margin:24px 0}
+    #ballet-longread .bl-hero h1 em{color:#d39a55;font-style:normal}
+    #ballet-longread .bl-subtitle{font-size:clamp(16px,2vw,21px);max-width:420px;color:#d9cfc2}
+    #ballet-longread .bl-hero-meta{display:flex;align-items:center;gap:16px;margin-top:45px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b9aa9b}
+    #ballet-longread .bl-dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+    #ballet-longread .bl-hero-art{min-height:550px;position:relative;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.5)),url('') center/cover,#4b2923;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+    #ballet-longread .bl-hero-art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(213,156,94,.35),transparent 40%),linear-gradient(135deg,#251b18,#70422f 48%,#171311)}
+    #ballet-longread .bl-photo-note{position:relative;z-index:1;margin:24px;padding:12px 15px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.24);backdrop-filter:blur(8px);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#f8f1e7}
+    #ballet-longread .bl-scroll{display:inline-flex;align-items:center;gap:12px;margin-top:38px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d5c6b5}
+    #ballet-longread .bl-scroll:before{content:"";width:42px;height:1px;background:var(--gold)}
+    #ballet-longread .bl-section{padding:clamp(64px,9vw,120px) 0;scroll-margin-top:78px}
+    #ballet-longread .bl-section.dark{background:#191615;color:#f4eee5}
+    #ballet-longread .bl-section.wine{background:var(--wine);color:#f7eee4}
+    #ballet-longread .bl-section.gold{background:#c78d43;color:#171311}
+    #ballet-longread .bl-section.light{background:var(--paper);color:var(--ink)}
+    #ballet-longread .bl-heading{font:500 clamp(39px,6vw,76px)/1.02 'Playfair Display',Georgia,serif;letter-spacing:-.04em;margin:14px 0 24px;max-width:900px}
+    #ballet-longread .bl-lead{font-size:clamp(17px,2vw,22px);max-width:760px;line-height:1.55}
+    #ballet-longread .bl-intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+    #ballet-longread .bl-frame{min-height:350px;background:linear-gradient(135deg,#5b3027,#1d1715 65%,#a36b40);position:relative;display:flex;align-items:flex-end;padding:18px;overflow:hidden}
+    #ballet-longread .bl-frame:after{content:"МЕСТО ДЛЯ ФОТОГРАФИИ";font-size:10px;letter-spacing:.18em;color:#fff;background:rgba(0,0,0,.35);padding:9px 12px}
+    #ballet-longread .bl-note{font-size:12px;color:var(--muted);margin-top:12px}
+    #ballet-longread .bl-toc{background:#e8dfd1;color:#171513;padding:clamp(42px,7vw,82px) 0}
+    #ballet-longread .bl-toc-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
+    #ballet-longread .bl-toc-list{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(23,21,19,.25)}
+    #ballet-longread .bl-toc a{display:grid;grid-template-columns:48px 1fr 24px;gap:12px;align-items:center;padding:20px 8px;border-bottom:1px solid rgba(23,21,19,.25);transition:padding .25s,background .25s}
+    #ballet-longread .bl-toc a:nth-child(odd){border-right:1px solid rgba(23,21,19,.2);padding-right:22px}
+    #ballet-longread .bl-toc a:nth-child(even){padding-left:22px}
+    #ballet-longread .bl-toc a:hover{padding-left:18px;background:rgba(255,255,255,.35)}
+    #ballet-longread .bl-toc-num{font:italic 18px 'Playfair Display',serif;color:#956c45}
+    #ballet-longread .bl-toc-title{font:500 19px 'Playfair Display',serif}
+    #ballet-longread .bl-arrow{font-size:20px;text-align:right}
+    #ballet-longread .bl-two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+    #ballet-longread .bl-statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+    #ballet-longread .bl-stat{border-top:1px solid currentColor;padding-top:12px}
+    #ballet-longread .bl-stat strong{display:block;font:500 34px 'Playfair Display',serif}
+    #ballet-longread .bl-stat span{font-size:11px;opacity:.72}
+    #ballet-longread .bl-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:42px;border-top:1px solid rgba(255,255,255,.35)}
+    #ballet-longread .bl-era{padding:20px 16px 10px 0;position:relative}
+    #ballet-longread .bl-era:before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+    #ballet-longread .bl-era button{background:transparent;border:0;color:inherit;text-align:left;padding:0}
+    #ballet-longread .bl-era b{display:block;font:500 22px 'Playfair Display',serif;margin:5px 0}
+    #ballet-longread .bl-era small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+    #ballet-longread .bl-era p{font-size:13px;opacity:.75}
+    #ballet-longread .bl-era[aria-current="true"] b{color:#e0aa69}
+    #ballet-longread .bl-era-detail{margin-top:22px;padding:20px 22px;border:1px solid rgba(255,255,255,.25);max-width:760px;min-height:100px}
+    #ballet-longread .bl-switch{display:inline-flex;gap:4px;padding:4px;border:1px solid currentColor;border-radius:99px;margin:22px 0}
+    #ballet-longread .bl-switch button{border:0;background:transparent;color:inherit;border-radius:99px;padding:9px 15px;font-size:12px}
+    #ballet-longread .bl-switch button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+    #ballet-longread .bl-switch-panel{padding:24px;background:rgba(255,255,255,.08);border-left:2px solid var(--gold);max-width:740px}
+    #ballet-longread .bl-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+    #ballet-longread .bl-card{border:1px solid var(--line);padding:23px;min-height:200px;background:rgba(255,255,255,.28)}
+    #ballet-longread .dark .bl-card,.bl-root .wine .bl-card{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.05)}
+    #ballet-longread .bl-card .n{font:italic 28px 'Playfair Display',serif;color:var(--gold)}
+    #ballet-longread .bl-card h3{font:500 22px 'Playfair Display',serif;margin:10px 0}
+    #ballet-longread .bl-card p{font-size:13px;margin:0;opacity:.8}
+    #ballet-longread .bl-myths{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+    #ballet-longread .bl-myth{border:1px solid var(--line);padding:20px;background:rgba(255,255,255,.25)}
+    #ballet-longread .bl-myth button{width:100%;display:flex;justify-content:space-between;gap:16px;text-align:left;background:transparent;border:0;color:inherit;font:500 19px 'Playfair Display',serif;padding:0}
+    #ballet-longread .bl-answer{display:none;padding-top:15px;font-size:14px}
+    #ballet-longread .bl-myth.open .bl-answer{display:block}
+    #ballet-longread .bl-media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+    #ballet-longread .bl-media{min-height:190px;background:linear-gradient(145deg,#6e4738,#1b1715);display:flex;align-items:end;padding:16px;color:#fff}
+    #ballet-longread .bl-media span{font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+    #ballet-longread .bl-quote{font:italic clamp(25px,3.8vw,43px)/1.25 'Playfair Display',serif;max-width:900px;margin:30px 0}
+    #ballet-longread .bl-footer{background:#171513;color:#eee4d8;padding:65px 0}
+    #ballet-longread .bl-footer-grid{display:flex;justify-content:space-between;gap:30px;align-items:end}
+    #ballet-longread .bl-top{border:1px solid rgba(255,255,255,.4);border-radius:99px;background:transparent;color:#fff;padding:10px 16px}
+    #ballet-longread .bl-small{font-size:12px;opacity:.7}
+    #ballet-longread [data-lang]{display:none}
+    #ballet-longread [data-lang].active{display:block}
+    #ballet-longread .bl-inline[data-lang].active{display:inline}
+    #ballet-longread .bl-mobile-toc{display:none}
+    @media(max-width:760px){
+      #ballet-longread .bl-wrap{width:calc(100% - 34px)}
+      #ballet-longread .bl-navin{min-height:56px}
+      #ballet-longread .bl-navlinks{display:none}
+      #ballet-longread .bl-menu{display:block}
+      #ballet-longread .bl-navlinks.show{display:flex;position:absolute;top:56px;left:0;right:0;background:var(--paper);padding:18px 22px;flex-direction:column;border-bottom:1px solid var(--line)}
+      #ballet-longread .bl-hero{grid-template-columns:1fr;min-height:0}
+      #ballet-longread .bl-hero-copy{padding:66px 25px 48px}
+      #ballet-longread .bl-hero h1{font-size:clamp(55px,16vw,86px)}
+      #ballet-longread .bl-hero-art{min-height:330px}
+      #ballet-longread .bl-intro-grid,.bl-root .bl-two{grid-template-columns:1fr;gap:28px}
+      #ballet-longread .bl-toc-list{grid-template-columns:1fr}
+      #ballet-longread .bl-toc a:nth-child(odd){border-right:0;padding-right:8px}
+      #ballet-longread .bl-toc a:nth-child(even){padding-left:8px}
+      #ballet-longread .bl-toc-head{display:block}
+      #ballet-longread .bl-timeline{grid-template-columns:1fr 1fr;row-gap:14px}
+      #ballet-longread .bl-cards{grid-template-columns:1fr}
+      #ballet-longread .bl-myths{grid-template-columns:1fr}
+      #ballet-longread .bl-media-grid{grid-template-columns:1fr}
+      #ballet-longread .bl-statrow{grid-template-columns:1fr 1fr}
+      #ballet-longread .bl-footer-grid{display:block}
+      #ballet-longread .bl-top{margin-top:25px}
+    }
+    @media(prefers-reduced-motion:reduce){#ballet-longread *{scroll-behavior:auto!important;transition:none!important}}
+    html{scroll-behavior:smooth}
+  </style>
+
+  <div class="bl-progress" aria-hidden="true"><span id="bl-progress-fill"></span></div>
+  <header class="bl-nav">
+    <div class="bl-wrap bl-navin">
+      <a class="bl-brand" href="#bl-top">BALLET<span style="color:#a66b3e">.</span></a>
+      <nav class="bl-navlinks" id="bl-navlinks" aria-label="Section navigation">
+        <a href="#bl-toc"><span data-lang="ru" class="active">Оглавление</span><span data-lang="en">Contents</span></a>
+        <a href="#bl-history"><span data-lang="ru" class="active">История</span><span data-lang="en">History</span></a>
+        <a href="#bl-price"><span data-lang="ru" class="active">Цена</span><span data-lang="en">The price</span></a>
+        <a href="#bl-voices"><span data-lang="ru" class="active">Интервью</span><span data-lang="en">Voices</span></a>
+      </nav>
+      <div class="bl-navright">
+        <div class="bl-lang" aria-label="Choose language">
+          <button type="button" data-set-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="bl-menu" id="bl-menu" type="button" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="bl-top">
+    <section class="bl-hero">
+      <div class="bl-hero-copy">
+        <div class="bl-kicker"><span data-lang="ru" class="active">Интерактивное исследование · 2026</span><span data-lang="en">Interactive research · 2026</span></div>
+        <h1 class="bl-serif"><span data-lang="ru" class="active">Балет:</span><span data-lang="en">Ballet:</span><br><em><span data-lang="ru" class="active">история</span><span data-lang="en">the story</span></em><br><span data-lang="ru" class="active">великого<br>страдания</span><span data-lang="en">of great<br>sacrifice</span></h1>
+        <p class="bl-subtitle active" data-lang="ru">За лёгкостью движения скрываются годы труда, дисциплины и преодоления. Исследование искусства, в котором красота имеет свою цену.</p>
+        <p class="bl-subtitle" data-lang="en">Behind every effortless movement are years of work, discipline and perseverance. An exploration of an art form where beauty comes at a price.</p>
+        <div class="bl-hero-meta"><span>RU / EN</span><i class="bl-dot"></i><span data-lang="ru" class="active">Исследовательский лонгрид</span><span data-lang="en">Research longread</span></div>
+        <a class="bl-scroll" href="#bl-intro"><span data-lang="ru" class="active">Начать путешествие</span><span data-lang="en">Begin the journey</span></a>
+      </div>
+      <div class="bl-hero-art" role="img" aria-label="Placeholder for the main ballet photograph">
+        <div class="bl-photo-note"><span data-lang="ru" class="active">Заменить на авторское фото / обложку</span><span data-lang="en">Replace with an original cover photograph</span></div>
+      </div>
+    </section>
+
+    <section class="bl-section light" id="bl-intro">
+      <div class="bl-wrap bl-intro-grid">
+        <div>
+          <div class="bl-kicker bl-muted"><span data-lang="ru" class="active">Вступление · 01</span><span data-lang="en">Introduction · 01</span></div>
+          <h2 class="bl-heading"><span data-lang="ru" class="active">Что скрывается за идеальным движением?</span><span data-lang="en">What lies behind a perfect movement?</span></h2>
+          <p class="bl-lead active" data-lang="ru">На сцене балетный артист словно преодолевает законы физики: движение кажется лёгким, прыжок — невесомым, а равновесие — естественным. Но сценическая иллюзия создаётся годами подготовки. За несколькими минутами выступления стоят повторения, строгая дисциплина, физическая нагрузка и эмоциональное напряжение.</p>
+          <p class="bl-lead" data-lang="en">On stage, a ballet dancer seems to defy the laws of physics: movement looks effortless, a jump weightless, balance natural. Yet this illusion is built through years of training. Behind a few minutes of performance are repetition, discipline, physical demands and emotional pressure.</p>
+          <p class="bl-note"><span data-lang="ru" class="active">Рабочий текст вступления. Позже дополним его исследовательским вопросом и авторской мотивацией.</span><span data-lang="en">Draft introduction. We will later add the research question and the author's motivation.</span></p>
+        </div>
+        <div>
+          <div class="bl-frame" aria-label="Image placeholder"></div>
+          <p class="bl-note"><span data-lang="ru" class="active">Медиа 1: здесь разместить сильную фотографию артиста на сцене.</span><span data-lang="en">Media 1: place a striking photograph of a dancer on stage here.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bl-toc" id="bl-toc">
+      <div class="bl-wrap">
+        <div class="bl-toc-head">
+          <div>
+            <div class="bl-kicker bl-muted"><span data-lang="ru" class="active">Маршрут исследования</span><span data-lang="en">Research route</span></div>
+            <h2 class="bl-heading"><span data-lang="ru" class="active">Оглавление</span><span data-lang="en">Contents</span></h2>
+          </div>
+          <p class="bl-small"><span data-lang="ru" class="active">Выберите главу — страница плавно перенесёт вас к ней.</span><span data-lang="en">Choose a chapter to jump directly to it.</span></p>
+        </div>
+        <div class="bl-toc-list">
+          <a href="#bl-history"><span class="bl-toc-num">01</span><span class="bl-toc-title"><span data-lang="ru" class="active">Рождение балета</span><span data-lang="en">The birth of ballet</span></span><span class="bl-arrow">↗</span></a>
+          <a href="#bl-language"><span class="bl-toc-num">02</span><span class="bl-toc-title"><span data-lang="ru" class="active">Язык тела</span><span data-lang="en">The language of the body</span></span><span class="bl-arrow">↗</span></a>
+          <a href="#bl-price"><span class="bl-toc-num">03</span><span class="bl-toc-title"><span data-lang="ru" class="active">Цена совершенства</span><span data-lang="en">The price of perfection</span></span><span class="bl-arrow">↗</span></a>
+          <a href="#bl-mind"><span class="bl-toc-num">04</span><span class="bl-toc-title"><span data-lang="ru" class="active">Психология сцены</span><span data-lang="en">The psychology of the stage</span></span><span class="bl-arrow">↗</span></a>
+          <a href="#bl-voices"><span class="bl-toc-num">05</span><span class="bl-toc-title"><span data-lang="ru" class="active">Голоса балета</span><span data-lang="en">Voices of ballet</span></span><span class="bl-arrow">↗</span></a>
+          <a href="#bl-myths"><span class="bl-toc-num">06</span><span class="bl-toc-title"><span data-lang="ru" class="active">Мифы и реальность</span><span data-lang="en">Myths and reality</span></span><span class="bl-arrow">↗</span></a>
+          <a href="#bl-today"><span class="bl-toc-num">07</span><span class="bl-toc-title"><span data-lang="ru" class="active">Балет сегодня</span><span data-lang="en">Ballet today</span></span><span class="bl-arrow">↗</span></a>
+          <a href="#bl-conclusion"><span class="bl-toc-num">08</span><span class="bl-toc-title"><span data-lang="ru" class="active">Выводы исследования</span><span data-lang="en">Research conclusions</span></span><span class="bl-arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bl-section dark" id="bl-history">
+      <div class="bl-wrap">
+        <div class="bl-kicker" style="color:#d3a56e"><span data-lang="ru" class="active">Глава 01 · Исторический контекст</span><span data-lang="en">Chapter 01 · Historical context</span></div>
+        <h2 class="bl-heading"><span data-lang="ru" class="active">Рождение балета</span><span data-lang="en">The birth of ballet</span></h2>
+        <p class="bl-lead active" data-lang="ru">Балет формировался постепенно — от придворного зрелища эпохи Возрождения до самостоятельного сценического искусства. Его история связана с изменением музыкальных форм, театральных пространств, техники движения и представлений о выразительности человеческого тела.</p>
+        <p class="bl-lead" data-lang="en">Ballet developed gradually—from Renaissance court entertainment into an independent performing art. Its history is connected with changing musical forms, theatre spaces, movement techniques and ideas about the expressive potential of the human body.</p>
+        <div class="bl-timeline" id="bl-timeline">
+          <div class="bl-era" aria-current="true"><button type="button" data-era="0"><small>15th–16th c.</small><b><span data-lang="ru" class="active">Истоки</span><span data-lang="en">Origins</span></b></button><p><span data-lang="ru" class="active">Придворные празднества и танцевальные представления.</span><span data-lang="en">Court festivities and dance spectacles.</span></p></div>
+          <div class="bl-era" aria-current="false"><button type="button" data-era="1"><small>17th c.</small><b><span data-lang="ru" class="active">Франция</span><span data-lang="en">France</span></b></button><p><span data-lang="ru" class="active">Развитие придворного балета и систематизация танца.</span><span data-lang="en">Court ballet develops; dance becomes more formalized.</span></p></div>
+          <div class="bl-era" aria-current="false"><button type="button" data-era="2"><small>19th c.</small><b><span data-lang="ru" class="active">Романтизм</span><span data-lang="en">Romanticism</span></b></button><p><span data-lang="ru" class="active">Новые сюжеты, образы и сценическая эстетика.</span><span data-lang="en">New stories, characters and stage aesthetics.</span></p></div>
+          <div class="bl-era" aria-current="false"><button type="button" data-era="3"><small>20th–21st c.</small><b><span data-lang="ru" class="active">Новые формы</span><span data-lang="en">New forms</span></b></button><p><span data-lang="ru" class="active">Эксперименты, неоклассика и современный танец.</span><span data-lang="en">Experimentation, neoclassicism and contemporary dance.</span></p></div>
+        </div>
+        <div class="bl-era-detail" id="bl-era-detail" aria-live="polite">
+          <strong><span data-lang="ru" class="active">Истоки балета</span><span data-lang="en">The origins of ballet</span></strong>
+          <p><span data-lang="ru" class="active">Первые формы балета были связаны с придворной культурой европейских дворов. Танец соединялся с музыкой, декорациями, костюмами и театрализованным действием.</span><span data-lang="en">Early forms of ballet were connected with the court culture of European courts. Dance was combined with music, scenery, costumes and theatrical action.</span></p>
+        </div>
+        <p class="bl-note" style="color:#c8b9aa"><span data-lang="ru" class="active">Интерактивная шкала — предварительная. Даты и исторические примеры будут уточнены по источникам.</span><span data-lang="en">This is a draft timeline. Dates and historical examples will be verified against sources.</span></p>
+      </div>
+    </section>
+
+    <section class="bl-section gold" id="bl-language">
+      <div class="bl-wrap bl-two">
+        <div>
+          <div class="bl-kicker"><span data-lang="ru" class="active">Глава 02 · Искусство движения</span><span data-lang="en">Chapter 02 · The art of movement</span></div>
+          <h2 class="bl-heading"><span data-lang="ru" class="active">Язык тела</span><span data-lang="en">The language of the body</span></h2>
+          <p class="bl-lead active" data-lang="ru">Балетный танец — это особая система выразительных средств. Положение корпуса, направление взгляда, работа рук и ног, музыкальный ритм и взаимодействие партнёров помогают передавать характер, конфликт и эмоции без слов.</p>
+          <p class="bl-lead" data-lang="en">Ballet is a distinctive system of expression. The position of the torso, direction of the gaze, movement of arms and legs, musical rhythm and partnership communicate character, conflict and emotion without words.</p>
+        </div>
+        <div>
+          <div class="bl-frame" style="min-height:390px;background:linear-gradient(135deg,#d9a65f,#6f3a2b 60%,#211815)"></div>
+          <p class="bl-note"><span data-lang="ru" class="active">Место для авторской фотографии или схемы балетных позиций.</span><span data-lang="en">Place an original photograph or a diagram of ballet positions here.</span></p>
+        </div>
+      </div>
+      <div class="bl-wrap">
+        <div class="bl-statrow">
+          <div class="bl-stat"><strong>01</strong><span><span data-lang="ru" class="active">Техника</span><span data-lang="en">Technique</span></span></div>
+          <div class="bl-stat"><strong>02</strong><span><span data-lang="ru" class="active">Музыкальность</span><span data-lang="en">Musicality</span></span></div>
+          <div class="bl-stat"><strong>03</strong><span><span data-lang="ru" class="active">Выразительность</span><span data-lang="en">Expression</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bl-section wine" id="bl-price">
+      <div class="bl-wrap">
+        <div class="bl-kicker" style="color:#e5b878"><span data-lang="ru" class="active">Глава 03 · Физическая сторона профессии</span><span data-lang="en">Chapter 03 · The physical demands</span></div>
+        <h2 class="bl-heading"><span data-lang="ru" class="active">Цена совершенства</span><span data-lang="en">The price of perfection</span></h2>
+        <p class="bl-lead active" data-lang="ru">Сценическая лёгкость не означает отсутствия усилий. Профессиональная подготовка требует силы, координации, гибкости, выносливости и точного контроля движений. При этом чрезмерная нагрузка, недостаточное восстановление и работа через боль могут повышать риск травм.</p>
+        <p class="bl-lead" data-lang="en">Apparent ease on stage does not mean an absence of effort. Professional training requires strength, coordination, flexibility, endurance and precise movement control. Excessive load, insufficient recovery and dancing through pain can increase the risk of injury.</p>
+        <div class="bl-cards">
+          <article class="bl-card"><span class="n">01</span><h3><span data-lang="ru" class="active">Физическая нагрузка</span><span data-lang="en">Physical demands</span></h3><p><span data-lang="ru" class="active">Работа мышц, суставов и связок, развитие силы и выносливости. Здесь появятся проверенные данные и комментарий специалиста.</span><span data-lang="en">Muscle, joint and ligament work; strength and endurance. This section will include verified information and an expert comment.</span></p></article>
+          <article class="bl-card"><span class="n">02</span><h3><span data-lang="ru" class="active">Травмы и восстановление</span><span data-lang="en">Injuries and recovery</span></h3><p><span data-lang="ru" class="active">Типичные группы травм, профилактика, отдых и роль медицинского сопровождения.</span><span data-lang="en">Common injury patterns, prevention, rest and the role of medical support.</span></p></article>
+          <article class="bl-card"><span class="n">03</span><h3><span data-lang="ru" class="active">Пуанты и техника</span><span data-lang="en">Pointe shoes and technique</span></h3><p><span data-lang="ru" class="active">Как обувь влияет на технику и почему подготовка стопы имеет значение.</span><span data-lang="en">How footwear affects technique and why foot preparation matters.</span></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bl-section light" id="bl-mind">
+      <div class="bl-wrap">
+        <div class="bl-kicker bl-muted"><span data-lang="ru" class="active">Глава 04 · Психология</span><span data-lang="en">Chapter 04 · Psychology</span></div>
+        <h2 class="bl-heading"><span data-lang="ru" class="active">Психология сцены</span><span data-lang="en">The psychology of the stage</span></h2>
+        <p class="bl-lead active" data-lang="ru">Балет требует не только физической подготовки, но и эмоциональной устойчивости. Выступления, прослушивания, конкуренция, оценка внешности и необходимость постоянно соответствовать высоким требованиям могут создавать психологическое напряжение. В этой главе важно рассмотреть проблему бережно — без стереотипов и обобщений.</p>
+        <p class="bl-lead" data-lang="en">Ballet requires not only physical preparation but also emotional resilience. Performances, auditions, competition, appearance-related expectations and constant pressure to meet high standards can create psychological strain. This chapter will examine these issues carefully, without stereotypes or sweeping claims.</p>
+        <div class="bl-quote">«На сцене зритель видит результат. Но почти никогда — весь путь, который к нему привёл».</div>
+        <p class="bl-note"><span data-lang="ru" class="active">Авторская фраза-заготовка. Позже можно заменить цитатой из интервью с указанием имени и согласия собеседника.</span><span data-lang="en">Draft author statement. It can later be replaced with a properly attributed interview quotation.</span></p>
+      </div>
+    </section>
+
+    <section class="bl-section dark" id="bl-voices">
+      <div class="bl-wrap">
+        <div class="bl-kicker" style="color:#d3a56e"><span data-lang="ru" class="active">Глава 05 · Авторские материалы</span><span data-lang="en">Chapter 05 · Original materials</span></div>
+        <h2 class="bl-heading"><span data-lang="ru" class="active">Голоса балета</span><span data-lang="en">Voices of ballet</span></h2>
+        <p class="bl-lead active" data-lang="ru">Ни один текст не заменит личного опыта человека, который ежедневно выходит в балетный класс или на сцену. Здесь будут представлены интервью и экспертные комментарии, которые помогут сопоставить теоретические сведения с реальной профессиональной практикой.</p>
+        <p class="bl-lead" data-lang="en">No text can replace the experience of someone who enters a ballet studio or steps on stage every day. This chapter will feature interviews and expert commentary, connecting research with professional practice.</p>
+        <div class="bl-media-grid">
+          <div class="bl-media"><span><span data-lang="ru" class="active">Видеоинтервью · до 5 минут</span><span data-lang="en">Video interview · up to 5 min</span></span></div>
+          <div class="bl-media"><span><span data-lang="ru" class="active">Аудиофрагмент · до 5 минут</span><span data-lang="en">Audio excerpt · up to 5 min</span></span></div>
+          <div class="bl-media"><span><span data-lang="ru" class="active">Авторская фотогалерея</span><span data-lang="en">Original photo gallery</span></span></div>
+        </div>
+        <p class="bl-note" style="color:#c8b9aa"><span data-lang="ru" class="active">Это три подготовленных места под авторские материалы. Добавим реальные записи, фотографии, имена и подписи после получения материалов и разрешений.</span><span data-lang="en">These are placeholders for original materials. Real recordings, photographs, names and captions will be added once materials and permissions are available.</span></p>
+      </div>
+    </section>
+
+    <section class="bl-section gold" id="bl-myths">
+      <div class="bl-wrap">
+        <div class="bl-kicker"><span data-lang="ru" class="active">Глава 06 · Проверь себя</span><span data-lang="en">Chapter 06 · Test yourself</span></div>
+        <h2 class="bl-heading"><span data-lang="ru" class="active">Мифы и реальность</span><span data-lang="en">Myths and reality</span></h2>
+        <p class="bl-lead active" data-lang="ru">Нажмите на утверждение, чтобы открыть пояснение. В финальной версии здесь появятся факты, подтверждённые источниками и экспертными комментариями.</p>
+        <p class="bl-lead" data-lang="en">Select a statement to reveal an explanation. The final version will include facts supported by sources and expert commentary.</p>
+        <div class="bl-myths">
+          <div class="bl-myth"><button type="button" aria-expanded="false"><span data-lang="ru" class="active">«Балет — это только природная гибкость»</span><span data-lang="en">“Ballet is only about natural flexibility”</span><span>＋</span></button><div class="bl-answer"><span data-lang="ru" class="active">Гибкость — лишь один из компонентов подготовки. Важны также сила, координация, музыкальность, техника и постепенное развитие физических качеств.</span><span data-lang="en">Flexibility is only one part of training. Strength, coordination, musicality, technique and gradual physical development are also essential.</span></div></div>
+          <div class="bl-myth"><button type="button" aria-expanded="false"><span data-lang="ru" class="active">«На сцене всё происходит легко»</span><span data-lang="en">“Everything looks easy on stage”</span><span>＋</span></button><div class="bl-answer"><span data-lang="ru" class="active">Впечатление лёгкости — результат длительной репетиционной работы и точного контроля движений.</span><span data-lang="en">The impression of effortlessness is created through long rehearsal and precise movement control.</span></div></div>
+          <div class="bl-myth"><button type="button" aria-expanded="false"><span data-lang="ru" class="active">«Артисту достаточно таланта»</span><span data-lang="en">“Talent is all a dancer needs”</span><span>＋</span></button><div class="bl-answer"><span data-lang="ru" class="active">Талант сам по себе не заменяет обучение, систематическую практику, дисциплину и профессиональную поддержку.</span><span data-lang="en">Talent alone cannot replace education, consistent practice, discipline and professional support.</span></div></div>
+          <div class="bl-myth"><button type="button" aria-expanded="false"><span data-lang="ru" class="active">«Балет не меняется со временем»</span><span data-lang="en">“Ballet never changes”</span><span>＋</span></button><div class="bl-answer"><span data-lang="ru" class="active">Балет продолжает развиваться: меняются хореография, сценические технологии, эстетика и способы взаимодействия со зрителем.</span><span data-lang="en">Ballet continues to evolve through choreography, stage technology, aesthetics and new ways of engaging audiences.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bl-section light" id="bl-today">
+      <div class="bl-wrap bl-two">
+        <div>
+          <div class="bl-kicker bl-muted"><span data-lang="ru" class="active">Глава 07 · Современность</span><span data-lang="en">Chapter 07 · The present</span></div>
+          <h2 class="bl-heading"><span data-lang="ru" class="active">Балет сегодня</span><span data-lang="en">Ballet today</span></h2>
+          <p class="bl-lead active" data-lang="ru">Современный балет существует на пересечении традиции и эксперимента. Классическая школа продолжает влиять на сценическое искусство, но хореографы ищут новые движения, темы и формы взаимодействия с аудиторией.</p>
+          <p class="bl-lead" data-lang="en">Contemporary ballet exists at the intersection of tradition and experimentation. Classical training continues to shape the performing arts, while choreographers explore new movement, themes and ways of engaging audiences.</p>
+        </div>
+        <div class="bl-frame" style="min-height:360px;background:linear-gradient(135deg,#c38c4b,#532b2c 55%,#191615)"></div>
+      </div>
+    </section>
+
+    <section class="bl-section dark" id="bl-conclusion">
+      <div class="bl-wrap">
+        <div class="bl-kicker" style="color:#d3a56e"><span data-lang="ru" class="active">Глава 08 · Итоги</span><span data-lang="en">Chapter 08 · Conclusions</span></div>
+        <h2 class="bl-heading"><span data-lang="ru" class="active">За пределами аплодисментов</span><span data-lang="en">Beyond the applause</span></h2>
+        <p class="bl-lead active" data-lang="ru">Балет можно рассматривать одновременно как искусство, сложную профессиональную деятельность и особую культуру труда. Его сценическая красота не отменяет физических и эмоциональных усилий, а делает важным разговор о подготовке, здоровье, поддержке и уважении к артисту.</p>
+        <p class="bl-lead" data-lang="en">Ballet can be understood as an art form, a demanding profession and a distinct culture of work. Its stage beauty does not erase the physical and emotional effort behind it; instead, it makes conversations about training, health, support and respect for performers essential.</p>
+        <div class="bl-cards">
+          <article class="bl-card"><span class="n">01</span><h3><span data-lang="ru" class="active">Цель исследования</span><span data-lang="en">Research aim</span></h3><p><span data-lang="ru" class="active">Раскрыть противоречие между сценическим идеалом красоты и трудностями профессионального пути артиста балета.</span><span data-lang="en">To explore the contrast between the stage ideal of beauty and the challenges of a ballet dancer's professional path.</span></p></article>
+          <article class="bl-card"><span class="n">02</span><h3><span data-lang="ru" class="active">Практическая значимость</span><span data-lang="en">Practical value</span></h3><p><span data-lang="ru" class="active">Материалы могут использоваться в образовательных целях для расширения представлений о балете и труде артистов.</span><span data-lang="en">The materials can support education and broaden understanding of ballet and the work of its performers.</span></p></article>
+          <article class="bl-card"><span class="n">03</span><h3><span data-lang="ru" class="active">Экспертное мнение</span><span data-lang="en">Expert insight</span></h3><p><span data-lang="ru" class="active">Здесь разместим проверенную цитату или фрагмент интервью с экспертом.</span><span data-lang="en">A verified expert quotation or interview excerpt will be placed here.</span></p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bl-footer">
+    <div class="bl-wrap bl-footer-grid">
+      <div>
+        <div class="bl-kicker" style="color:#d3a56e">BALLET · RU / EN</div>
+        <div class="bl-heading" style="font-size:clamp(34px,5vw,58px);margin-bottom:12px"><span data-lang="ru" class="active">История великого страдания</span><span data-lang="en">The story of great sacrifice</span></div>
+        <p class="bl-small"><span data-lang="ru" class="active">Исследовательский мультимедийный проект. Авторские материалы и список источников будут добавлены в финальной версии.</span><span data-lang="en">A multimedia research project. Original materials and references will be added to the final version.</span></p>
+      </div>
+      <button class="bl-top" type="button" id="bl-top-btn">↑ <span data-lang="ru" class="active">Наверх</span><span data-lang="en">Back to top</span></button>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const root=document.getElementById('ballet-longread');
+  if(!root || root.dataset.ready==='1') return;
+  root.dataset.ready='1';
+
+  function setLang(lang){
+    root.querySelectorAll('[data-lang]').forEach(el=>{
+      el.classList.toggle('active',el.getAttribute('data-lang')===lang);
+    });
+    root.querySelectorAll('[data-set-lang]').forEach(btn=>{
+      btn.setAttribute('aria-pressed',String(btn.dataset.setLang===lang));
+    });
+    root.setAttribute('lang',lang);
+    try{localStorage.setItem('balletLongreadLang',lang)}catch(e){}
+  }
+  root.querySelectorAll('[data-set-lang]').forEach(btn=>btn.addEventListener('click',()=>setLang(btn.dataset.setLang)));
+  let saved='ru'; try{saved=localStorage.getItem('balletLongreadLang')||'ru'}catch(e){}
+  setLang(saved);
+
+  const menu=root.querySelector('#bl-menu');
+  const links=root.querySelector('#bl-navlinks');
+  menu.addEventListener('click',()=>{
+    const opened=links.classList.toggle('show');
+    menu.setAttribute('aria-expanded',String(opened));
+  });
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('show');menu.setAttribute('aria-expanded','false');
+  }));
+
+  root.querySelectorAll('.bl-toc a, .bl-scroll, .bl-brand, .bl-navlinks a').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const id=a.getAttribute('href');
+      if(id && id.startsWith('#')){
+        const target=root.querySelector(id);
+        if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+      }
+    });
+  });
+
+  const eras=[
+    {ru:'Истоки балета',en:'The origins of ballet',r:'Первые формы балета были связаны с придворной культурой европейских дворов. Танец соединялся с музыкой, декорациями, костюмами и театрализованным действием.',e:'Early forms of ballet were connected with the court culture of European courts. Dance was combined with music, scenery, costumes and theatrical action.'},
+    {ru:'Французская традиция',en:'The French tradition',r:'Во Франции балет получил важную институциональную поддержку. Постепенно формировались профессиональная подготовка, сценические правила и система выразительных движений.',e:'In France, ballet received important institutional support. Professional training, stage conventions and a system of expressive movement gradually developed.'},
+    {ru:'Романтическая эпоха',en:'The Romantic era',r:'В XIX веке усилился интерес к фантастическим сюжетам, эмоциональным образам и контрасту между реальным и сверхъестественным мирами.',e:'In the nineteenth century, audiences became fascinated by fantastical stories, emotional characters and the contrast between the real and supernatural worlds.'},
+    {ru:'Балет в новое время',en:'Ballet in the modern era',r:'В XX и XXI веках хореографы расширили язык балета, экспериментируя с музыкой, пластикой, сценографией и границами классической формы.',e:'In the twentieth and twenty-first centuries, choreographers expanded ballet’s vocabulary through experiments with music, movement, stage design and the boundaries of classical form.'}
+  ];
+  const detail=root.querySelector('#bl-era-detail');
+  root.querySelectorAll('[data-era]').forEach(btn=>btn.addEventListener('click',()=>{
+    const i=Number(btn.dataset.era),d=eras[i];
+    root.querySelectorAll('.bl-era').forEach((el,j)=>el.setAttribute('aria-current',String(i===j)));
+    const lang=root.getAttribute('lang')||'ru';
+    detail.innerHTML='<strong></strong><p></p>';
+    detail.querySelector('strong').textContent=lang==='ru'?d.ru:d.en;
+    detail.querySelector('p').textContent=lang==='ru'?d.r:d.e;
+  }));
+  root.querySelectorAll('.bl-myth button').forEach(btn=>btn.addEventListener('click',()=>{
+    const card=btn.closest('.bl-myth'),open=card.classList.toggle('open');
+    btn.setAttribute('aria-expanded',String(open));
+    btn.querySelector('span:last-child').textContent=open?'−':'＋';
+  }));
+  root.querySelector('#bl-top-btn').addEventListener('click',()=>root.querySelector('#bl-top').scrollIntoView({behavior:'smooth'}));
+
+  const fill=root.querySelector('#bl-progress-fill');
+  function progress(){
+    const rect=root.getBoundingClientRect();
+    const total=root.offsetHeight-window.innerHeight;
+    const passed=Math.min(Math.max(-rect.top,0),Math.max(total,1));
+    fill.style.width=(total>0?passed/total*100:0)+'%';
+  }
+  window.addEventListener('scroll',progress,{passive:true});
+  window.addEventListener('resize',progress);
+  progress();
+})();
+</script>
+
+</body>
+</html>
